@@ -3,7 +3,7 @@
   "name" : "HazeLib",
   "id" : "com.hazelightmodding.hazelib",
   "version" : "1.0.0",
-  "source" : "",
+  "source" : "https://github.com/HazelightModding/HazeLib",
   "soft_dependencies" : [],
   "dependencies" : []
 }
