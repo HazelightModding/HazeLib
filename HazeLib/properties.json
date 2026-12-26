@@ -1,0 +1,9 @@
+{
+  "author" : "Hazelight Modding",
+  "name" : "HazeLib",
+  "id" : "com.hazelightmodding.hazelib",
+  "version" : "1.0.0",
+  "source" : "",
+  "soft_dependencies" : [],
+  "dependencies" : []
+}
