@@ -44,7 +44,7 @@ namespace HazeLib {
         UFUNCTION(BlueprintOverride)
         void Construct() {
             ROBOTO = Cast<UFont>(LoadObject(nullptr, "/Engine/EngineFonts/Roboto.Roboto"));
-            BRUSH = Cast<USlateBrushAsset>(LoadObject(nullptr, "/Game/Mods/HazeLib/GearBrush.GearBrush"));
+            BRUSH = Cast<USlateBrushAsset>(LoadObject(nullptr, "/Game/Mods/HazeLib/Gear.Gear"));
         }
 
         UFUNCTION(BlueprintOverride)
