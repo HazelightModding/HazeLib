@@ -1,5 +1,3 @@
-import Rice.Debug.DebugInfoWidget;
-
 import HazeLib;
 
 namespace HazeLib {
@@ -18,8 +16,6 @@ namespace HazeLib {
 
         URootWidget RootWidget = nullptr;
 
-        private int ticknum = 0;
-
         UFUNCTION(BlueprintOverride)
         void OnLoad() {
             if(RootWidget == nullptr) {
@@ -27,45 +23,36 @@ namespace HazeLib {
                 RootWidget.SetWidgetPersistent(true);
             }
         }
-
-        void SetDebugText(FString text) {
-            if(RootWidget == nullptr) return;
-
-            RootWidget.Text = text;
-        }
     }
 
     class URootWidget : UHazeUserWidget {
-        FString Text = "TEST";
-
-        USlateBrushAsset BRUSH = nullptr;
-        UFont ROBOTO = nullptr;
+        USlateBrushAsset RenderBrushAsset;
+        UTexture2D Tex;
 
         UFUNCTION(BlueprintOverride)
         void Construct() {
-            ROBOTO = Cast<UFont>(LoadObject(nullptr, "/Engine/EngineFonts/Roboto.Roboto"));
-            BRUSH = Cast<USlateBrushAsset>(LoadObject(nullptr, "/Game/Mods/HazeLib/Gear.Gear"));
+            auto dim = HazeLib::GetWindowResolution();
+
+            Tex = Rendering::ImportFileAsTexture2D(Paths::ProjectDir() + "Mods/HazeLib/Gear.png");
+            if(Tex == nullptr) HazeLib::Exit();
+
+            FSlateBrush RenderBrush;
+            RenderBrush.ResourceObject = Tex;
+            RenderBrush.ImageSize = FVector2D(100, 100);
+            RenderBrush.DrawAs = ESlateBrushDrawType::Image;
+            RenderBrush.Tiling = ESlateBrushTileType::NoTile;
+
+            RenderBrushAsset = Cast<USlateBrushAsset>(NewObject(this, USlateBrushAsset::StaticClass()));
+            RenderBrushAsset.Brush = RenderBrush;
         }
 
         UFUNCTION(BlueprintOverride)
-        void OnPaint(FPaintContext& Context) const {            
-            const auto res = GetWindowResolution();
-            const FVector2D textpos = res - FVector2D(75, 35);
-
-            const FVector2D imgsize = FVector2D(200, 200);
-            const FVector2D imgpos = (res - imgsize) / FVector2D(2, 2);
-
-            if(ROBOTO == nullptr) HazeLib::Exit();
-
-            // Render image
-            WidgetBlueprint::DrawBox(Context, imgpos, imgsize, BRUSH);
-
-            // Render text
-            WidgetBlueprint::DrawTextFormatted(
-                Context, 
-                FText::FromString(Text), 
-                textpos,
-                ROBOTO
+        void OnPaint(FPaintContext& Context) const {
+            WidgetBlueprint::DrawBox(
+                Context,
+                FVector2D(0, 0),
+                FVector2D(100, 100),
+                RenderBrushAsset
             );
         }
     }
