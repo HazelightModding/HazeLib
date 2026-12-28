@@ -26,7 +26,7 @@ namespace HazeLib {
         // Creates the mod instance and loads it.
         void LoadMod(TSubclassOf<UMod> ModClass) {
             if(!ModClass.IsValid()) return;
-
+            
             UMod mod = Cast<UMod>(NewObject(this, ModClass));
 
             // Invalid mod name / version, crash the game and display message
@@ -35,6 +35,9 @@ namespace HazeLib {
                 const FString ClassName = ModClass.Get().GetName().ToString();
                 Exit();
             }
+
+            // Dont load mod if it has loading disabled
+            if(mod.bDisableLoading) return;
 
             Mods.Add(mod);
             mod.OnLoad(); //trigger OnLoad();
@@ -71,7 +74,7 @@ namespace HazeLib {
             }
 
             for(UMod mod : Mods) {
-                mod.Tick(DeltaTime);
+                if(mod.bShouldTick) mod.Tick(DeltaTime);
             }
         }
         void OnMainMenu() {
@@ -113,6 +116,8 @@ class UMod : UObject {
     FString Version;
     UPROPERTY(BlueprintProtected)
     bool bShouldTick = true;
+    UPROPERTY(BlueprintProtected)
+    bool bDisableLoading = false; //disables the mod being loaded.
 
     // Never run super.Tick() as this will disable your ticking.
     UFUNCTION(BlueprintEvent)
