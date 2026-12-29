@@ -32,6 +32,10 @@ class UModLogEntry : UObject
 UCLASS(Config = ModCore)
 class UModLogger : UMod
 {
+	default ModName = "File Logger (HazeLib)";
+    default ModID = "com.hazelightmodding.logger";
+    default Version = "1.0.0";
+
 	TArray<UModLogEntry> Output;
 
 	// Change these to INFO at launch
