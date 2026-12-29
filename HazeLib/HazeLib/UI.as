@@ -1,3 +1,7 @@
+/*
+HazeLib module for handling UI code.
+*/
+
 import HazeLib;
 
 namespace HazeLib {
@@ -34,6 +38,7 @@ namespace HazeLib {
             if(RootWidget == nullptr) {
                 RootWidget = Cast<URootWidget>(Widget::AddFullscreenWidget(URootWidget::StaticClass(), EHazeWidgetLayer::Dev));
                 RootWidget.SetWidgetPersistent(true);
+                RootWidget.SetWidgetZOrderInLayer(10000); //draw on top of all other layers
             }
         }
     }

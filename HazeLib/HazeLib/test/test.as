@@ -4,7 +4,7 @@ import HazeLib.UI;
 // IMAGE SPLATTING - 10,000 IMAGES
 class USplatTestIMG : UMod {
     default ModName = "Image Splat Test (HazeLib)";
-    default ModID = "com.hazelightmodding.splattest.img";
+    default ModID = "test.hazelightmodding.splat.img";
     default Version = "1.0.0";
 
     default bDisableLoading = true; //set to false if you want to run the test
@@ -46,13 +46,13 @@ class USplatTestIMG : UMod {
     }
 }
 
-// IMAGE SPLATTING - 10,000 BOXES
+// BOX SPLATTING - 10,000 BOXES
 class USplatTestBox : UMod {
     default ModName = "Box Splat Test (HazeLib)";
-    default ModID = "com.hazelightmodding.splattest.box";
+    default ModID = "test.hazelightmodding.splat.box";
     default Version = "1.0.0";
 
-    default bDisableLoading = false; //set to false if you want to run the test
+    default bDisableLoading = true; //set to false if you want to run the test
     default bShouldTick = false;
 
     private FVector2D Resolution;

@@ -1,3 +1,10 @@
+/*
+Root HazeLib module
+
+Handles mod loading and exposes
+the most common utilities
+*/
+
 import Peanuts.Audio.HazeAudioManager.AudioManagerStatics;
 
 namespace HazeLib {
@@ -169,11 +176,11 @@ namespace HazeLib {
     }
 }
 
-// MOD
+// GLOBAL SCOPE - Only should be used by Actor or UObject derived classes
+// That are intended for being inherited from.
+// For some reason those classes need to be in global namespace.
 
 // Mod type meant to reduce patch collisions and make modding more ergonomic
-// UMod must be in global namespace to allow for inheriting it
-// Unfortunately Unreal has that issue with Actors and UObjects
 class UMod : UObject {
     UPROPERTY(BlueprintProtected)
     FString ModName;
@@ -203,11 +210,7 @@ class UMod : UObject {
     void OnEnterLevel(FString LevelName) {}
 }
 
-// UTIL
-
 // Singleton class that doesnt fill up singleton pool and ticks properly
-// UHazeLibSingleton must be in global namespace to allow for inheriting it
-// Unfortunately Unreal has that issue with Actors and UObjects
 class UHazeLibSingleton : UObject {
     UPROPERTY(BlueprintProtected)
     bool bShouldTick = true;
