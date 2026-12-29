@@ -1,3 +1,11 @@
+/*
+HazeLib module for running tests.
+
+Tests shoud be packaged into UMods with bDisableLoading set to true.
+If you want to run a test, set bDisableLoading to false.
+
+*/
+
 import HazeLib;
 import HazeLib.UI;
 
