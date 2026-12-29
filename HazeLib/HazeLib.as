@@ -9,16 +9,40 @@ namespace HazeLib {
 
     class ULoader : UHazeSingleton {
         TArray<UMod> Mods = TArray<UMod>();
+        TArray<UHazeLibSingleton> Singletons = TArray<UHazeLibSingleton>();
 
         private FString currentLevel;
 
+        void Init() {
+            LoadSingletons(); //load singletons first in case mods use them in OnLoad
+            LoadMods();
+        }
+
+        void Deinit() {
+            for(UMod mod : Mods) {
+                UnloadMod(mod);
+            }
+            for(UHazeLibSingleton singleton : Singletons) {
+                UnloadSingleton(singleton);
+            }
+        }
+
         // Loads all existing mod classes.
-        void LoadMods() {
+        private void LoadMods() {
             auto ModClasses = UClass::GetAllSubclassesOf(UMod::StaticClass());
             for(auto ModClass : ModClasses) {
                 if (ModClass == UMod::StaticClass()) continue; //skip UMod
 
                 LoadMod(TSubclassOf<UMod>(ModClass));
+            }
+        }
+
+        private void LoadSingletons() {
+            auto SingletonClasses = UClass::GetAllSubclassesOf(UHazeLibSingleton::StaticClass());
+            for(auto SingletonClass : SingletonClasses) {
+                if (SingletonClass == UHazeLibSingleton::StaticClass()) continue; //skip UMod
+
+                LoadSingleton(TSubclassOf<UHazeLibSingleton>(SingletonClass));
             }
         }
 
@@ -43,22 +67,51 @@ namespace HazeLib {
             mod.OnLoad(); //trigger OnLoad();
         }
 
+        // Takes the class of the singleton.
+        // Creates the singleton instance and loads it.
+        void LoadSingleton(TSubclassOf<UHazeLibSingleton> SingletonClass) {
+            if(!SingletonClass.IsValid()) return;
+            
+            UHazeLibSingleton singleton = Cast<UHazeLibSingleton>(NewObject(this, SingletonClass));
+
+            Singletons.Add(singleton);
+            singleton.OnLoad(); //trigger OnLoad();
+        }
+
         // Gets mod instance by ModId.
-        UMod GetMod(FString id) {
+        UMod GetMod(FString ID) {
             for(auto mod : Mods) {
-                if(mod.ModID == id) return mod;
+                if(mod.ModID == ID) return mod;
+            }
+
+            return nullptr;
+        }
+
+        // Gets singleton instance by class.
+        UHazeLibSingleton GetSingleton(TSubclassOf<UHazeLibSingleton> SingletonClass) {
+            for(auto singleton : Singletons) {
+                if(singleton.IsA(Cast<UClass>(SingletonClass))) return singleton;
             }
 
             return nullptr;
         }
 
         // Takes the instance of a mod and unloads it.
-        void UnloadMod(UMod mod) {
-            int idx = Mods.FindIndex(mod);
+        void UnloadMod(UMod Mod) {
+            int idx = Mods.FindIndex(Mod);
             if(idx < 0) return; //mod is not loaded
 
             Mods.RemoveAt(idx);
-            mod.OnUnload();
+            Mod.OnUnload();
+        }
+
+        // Takes the instance of a singleton and unloads it.
+        void UnloadSingleton(UHazeLibSingleton Singleton) {
+            int idx = Singletons.FindIndex(Singleton);
+            if(idx < 0) return; //mod is not loaded
+
+            Singletons.RemoveAt(idx);
+            Singleton.OnUnload();
         }
 
         // Control functions only should be called by the injected binds
@@ -71,6 +124,10 @@ namespace HazeLib {
                     OnEnterLevel(cp);
                 }
                 currentLevel = cp;
+            }
+
+            for(UHazeLibSingleton singleton : Singletons) {
+                if(singleton.bShouldTick) singleton.Tick(DeltaTime);
             }
 
             for(UMod mod : Mods) {
@@ -91,11 +148,19 @@ namespace HazeLib {
 
     // UTIL
 
+    UHazeLibSingleton GetSingleton(UClass SingletonClass) {
+        return HazeLib::GetLoader().GetSingleton(TSubclassOf<UHazeLibSingleton>(SingletonClass));
+    }
+
     FString GetCurrentLevel() {
         return GetAudioManager().CurrentInLevel;
     }
 
+    // Proper way to close the game,
+    // Triggers mod and singleton unloading
     void Exit() {
+        HazeLib::GetLoader().Deinit();
+
         System::QuitGame(
             nullptr,
             EQuitPreference::Quit,
@@ -106,7 +171,9 @@ namespace HazeLib {
 
 // MOD
 
+// Mod type meant to reduce patch collisions and make modding more ergonomic
 // UMod must be in global namespace to allow for inheriting it
+// Unfortunately Unreal has that issue with Actors and UObjects
 class UMod : UObject {
     UPROPERTY(BlueprintProtected)
     FString ModName;
@@ -134,4 +201,25 @@ class UMod : UObject {
     void OnMainMenu() {}
     UFUNCTION(BlueprintEvent)
     void OnEnterLevel(FString LevelName) {}
+}
+
+// UTIL
+
+// Singleton class that doesnt fill up singleton pool and ticks properly
+// UHazeLibSingleton must be in global namespace to allow for inheriting it
+// Unfortunately Unreal has that issue with Actors and UObjects
+class UHazeLibSingleton : UObject {
+    UPROPERTY(BlueprintProtected)
+    bool bShouldTick = true;
+
+    // Never run super.Tick() as this will disable your ticking.
+    UFUNCTION(BlueprintEvent)
+    void Tick(float DeltaTime) {
+        bShouldTick = false; //set tick to false if Tick() is not overridden.
+    }
+
+    UFUNCTION(BlueprintEvent)
+    void OnLoad() {}
+    UFUNCTION(BlueprintEvent)
+    void OnUnload() {}
 }

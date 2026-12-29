@@ -5,7 +5,7 @@
 @add AMainMenu function
     UFUNCTION(BlueprintOverride)
     void BeginPlay() {
-        HazeLib::GetLoader().LoadMods();
+        HazeLib::GetLoader().Init();
     }
 @end
 
