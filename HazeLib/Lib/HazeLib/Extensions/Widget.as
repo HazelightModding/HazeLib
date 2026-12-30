@@ -1,25 +1,24 @@
+/*
+Useful extensions to the Widget related namespaces.
+*/
+
 namespace Widget
 {
-	UUserWidget GetWidgetFromClass(UClass Class)
-	{
+	UUserWidget GetWidgetFromClass(UClass Class) {
 		TArray<UUserWidget> FoundWidgets;
 		WidgetBlueprint::GetAllWidgetsOfClass(FoundWidgets, Class);
 
-		for (auto Widget : FoundWidgets)
-		{
+		for (auto Widget : FoundWidgets) {
 			return Widget;
 		}
 
 		return nullptr;
 	}
 
-	UClass GetClassFromWidgetName(FName InName)
-	{
+	UClass GetClassFromWidgetName(FName InName) {
 		TArray<UClass> AllClasses = UClass::GetAllSubclassesOf(UUserWidget::StaticClass());
-		for (UClass UserWidget : AllClasses)
-		{
-			if (UserWidget.Name == InName)
-				return UserWidget;
+		for (UClass UserWidget : AllClasses) {
+			if (UserWidget.Name == InName) return UserWidget;
 		}
 
 		return nullptr;
@@ -28,72 +27,63 @@ namespace Widget
 
 namespace UBorder
 {
-	UBorder New(UObject Outer = nullptr)
-	{
+	UBorder New(UObject Outer = nullptr) {
 		return Cast<UBorder>(NewObject(Outer, UBorder::StaticClass()));
 	}
 }
 
 namespace UPanelWidget
 {
-	UPanelWidget New(UObject Outer = nullptr)
-	{
+	UPanelWidget New(UObject Outer = nullptr) {
 		return Cast<UPanelWidget>(NewObject(Outer, UPanelWidget::StaticClass()));
 	}
 }
 
 namespace USizeBox
 {
-	USizeBox New(UObject Outer = nullptr)
-	{
+	USizeBox New(UObject Outer = nullptr) {
 		return Cast<USizeBox>(NewObject(Outer, USizeBox::StaticClass()));
 	}
 }
 
 namespace UScaleBox
 {
-	UScaleBox New(UObject Outer = nullptr)
-	{
+	UScaleBox New(UObject Outer = nullptr) {
 		return Cast<UScaleBox>(NewObject(Outer, UScaleBox::StaticClass()));
 	}
 }
 
 namespace UOverlay
 {
-	UOverlay New(UObject Outer = nullptr)
-	{
+	UOverlay New(UObject Outer = nullptr) {
 		return Cast<UOverlay>(NewObject(Outer, UOverlay::StaticClass()));
 	}
 }
 
 namespace UImage
 {
-	UImage New(UObject Outer = nullptr)
-	{
+	UImage New(UObject Outer = nullptr) {
 		return Cast<UImage>(NewObject(Outer, UImage::StaticClass()));
 	}
 }
 
 namespace URichTextBlock
 {
-	URichTextBlock New(UObject Outer = nullptr)
-	{
+	URichTextBlock New(UObject Outer = nullptr) {
 		return Cast<URichTextBlock>(NewObject(Outer, URichTextBlock::StaticClass()));
 	}
 }
 
 namespace UTextBlock
 {
-	UTextBlock New(UObject Outer = nullptr)
-	{
+	UTextBlock New(UObject Outer = nullptr) {
 		return Cast<UTextBlock>(NewObject(Outer, UTextBlock::StaticClass()));
 	}
 }
 
 namespace UVerticalBox
 {
-	UVerticalBox New(UObject Outer = nullptr)
-	{
+	UVerticalBox New(UObject Outer = nullptr) {
 		return Cast<UVerticalBox>(NewObject(Outer, UVerticalBox::StaticClass()));
 	}
 }
@@ -101,8 +91,7 @@ namespace UVerticalBox
 
 namespace UHorizontalBox
 {
-	UHorizontalBox New(UObject Outer = nullptr)
-	{
+	UHorizontalBox New(UObject Outer = nullptr) {
 		return Cast<UHorizontalBox>(NewObject(Outer, UHorizontalBox::StaticClass()));
 	}
 }
@@ -110,16 +99,14 @@ namespace UHorizontalBox
 
 namespace USpacer
 {
-	USpacer New(UObject Outer = nullptr)
-	{
+	USpacer New(UObject Outer = nullptr) {
 		return Cast<USpacer>(NewObject(Outer, USpacer::StaticClass()));
 	}
 }
 
 namespace UScrollBox
 {
-	UScrollBox New(UObject Outer = nullptr)
-	{
+	UScrollBox New(UObject Outer = nullptr) {
 		return Cast<UScrollBox>(NewObject(Outer, UScrollBox::StaticClass()));
 	}
 }
@@ -133,8 +120,7 @@ namespace FWidgetTransform
 		@param InShear 			The amount to shear the widget in slate units
 		@param InAngle          The angle in degrees to rotate
 	 */
-	const FWidgetTransform New(const FVector2D& InTranslation, const FVector2D& InScale, const FVector2D& InShear, float InAngle)
-	{
+	const FWidgetTransform New(const FVector2D& InTranslation, const FVector2D& InScale, const FVector2D& InShear, float InAngle) {
 		FWidgetTransform Transform;
 		Transform.Angle = InAngle;
 		Transform.Scale = InScale;

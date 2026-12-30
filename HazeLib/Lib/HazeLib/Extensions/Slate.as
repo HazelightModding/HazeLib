@@ -1,7 +1,10 @@
+/*
+Useful extensions to the Slate related namespaces.
+*/
+
 namespace FMargin
 {
-	const FMargin New(float InLeft, float InTop, float InRight, float InBottom)
-	{
+	const FMargin New(float InLeft, float InTop, float InRight, float InBottom) {
 		FMargin Margin;
 		Margin.Left = InLeft;
 		Margin.Top = InTop;
@@ -10,23 +13,19 @@ namespace FMargin
 		return Margin;
 	}
 
-	const FMargin New(float UniformMargin)
-	{
+	const FMargin New(float UniformMargin) {
 		return New(UniformMargin, UniformMargin, UniformMargin, UniformMargin);
 	}
 
-	const FMargin New(float Horizontal, float Vertical)
-	{
+	const FMargin New(float Horizontal, float Vertical) {
 		return New(Horizontal, Vertical, Horizontal, Vertical);
 	}
 
-	const FMargin New(const FVector2D& InVector)
-	{
+	const FMargin New(const FVector2D& InVector) {
 		return New(InVector.X, InVector.Y);
 	}
 
-	const FMargin New(const FVector4& InVector)
-	{
+	const FMargin New(const FVector4& InVector) {
 		return New(InVector.X, InVector.Y, InVector.Z, InVector.W);
 	}
 
@@ -51,8 +50,7 @@ namespace FSlateColor
 	*
 	* @param InColor The color value to assign.
 	*/
-	const FSlateColor New(FLinearColor InColor, ESlateColorStylingMode ColorUseRule = ESlateColorStylingMode::UseColor_Specified)
-	{
+	const FSlateColor New(FLinearColor InColor, ESlateColorStylingMode ColorUseRule = ESlateColorStylingMode::UseColor_Specified) {
 		FSlateColor Color;
 		Color.ColorUseRule = ColorUseRule;
 		Color.SpecifiedColor = InColor;
@@ -95,8 +93,7 @@ namespace FSlateBrush
 		ESlateBrushDrawType DrawType = ESlateBrushDrawType::Box, 
 		ESlateBrushMirrorType MirrorType = ESlateBrushMirrorType::NoMirror,
 		ESlateBrushTileType TileType = ESlateBrushTileType::NoTile
-	)
-	{
+	) {
 		FSlateBrush Brush;
 		Brush.DrawAs = DrawType;
 		Brush.ImageSize = ImageSize;
@@ -129,8 +126,7 @@ namespace FSlateFontInfo
 		int Size, 
 		FFontOutlineSettings OutlineSettings,
 		FName TypefaceFontName
-	)
-	{
+	) {
 		FSlateFontInfo FontInfo;
 		FontInfo.FontMaterial = FontMaterial;
 		FontInfo.FontObject = FontObject;
@@ -148,8 +144,7 @@ namespace FAnchors
 	 * 	@param Minimum	Holds the left + top anchors.
 	 * 	@param Maximum 	Holds the right + bottom anchors.
 	 */
-	const FAnchors New(FVector2D Minimum, FVector2D Maximum)
-	{
+	const FAnchors New(FVector2D Minimum, FVector2D Maximum) {
 		FAnchors Anchor; 
 		Anchor.Minimum = Minimum; 
 		Anchor.Maximum = Maximum;
@@ -157,20 +152,17 @@ namespace FAnchors
 	}
 
 	/** Construct Anchors where the spacing on each side is individually specified. */
-	const FAnchors New(float MinX, float MinY, float MaxX, float MaxY)
-	{
+	const FAnchors New(float MinX, float MinY, float MaxX, float MaxY) {
 		return New(FVector2D(MinX, MinY), FVector2D(MaxX, MaxY)); 
 	}
 
 	/** Construct a Anchors with uniform space on all sides */
-	const FAnchors New(float UnifromAnchors)
-	{
+	const FAnchors New(float UnifromAnchors) {
 		return New(UnifromAnchors, UnifromAnchors, UnifromAnchors, UnifromAnchors);
 	}
 
 	/** Construct a Anchors where Horizontal describes Left and Right spacing while Vertical describes Top and Bottom spacing */
-	const FAnchors New(float Horizontal, float Vertical)
-	{
+	const FAnchors New(float Horizontal, float Vertical) {
 		return New(Horizontal, Vertical, Horizontal, Vertical);
 	}
 

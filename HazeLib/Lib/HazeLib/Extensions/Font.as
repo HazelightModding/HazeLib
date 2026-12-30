@@ -1,22 +1,22 @@
+/*
+Useful extensions to the UFont related namespaces.
+*/
+
 namespace UFont
 {
-	const UFont GetRoboto() property
-	{
+	const UFont GetRoboto() property {
 		return Cast<UFont>(LoadObject(nullptr, "/Engine/EngineFonts/Roboto.Roboto")); 
 	}
 
-	const UFont GetPoppins() property
-	{
+	const UFont GetPoppins() property {
 		return Cast<UFont>(LoadObject(nullptr, "/Game/GUI/Fonts/Poppins.Poppins"));
 	}
 
-	const UFont GetDroidSansMono() property
-	{
+	const UFont GetDroidSansMono() property {
 		return Cast<UFont>(LoadObject(nullptr, "/Engine/EngineFonts/DroidSansMono.DroidSansMono")); 
 	}
 
-	const UFont GetRobotoDistanceField() property
-	{
+	const UFont GetRobotoDistanceField() property {
 		return Cast<UFont>(LoadObject(nullptr, "/Engine/EngineFonts/RobotoDistanceField.RobotoDistanceField")); 
 	}
 }
@@ -36,8 +36,7 @@ namespace FFontOutlineSettings
 		UObject OutlineMaterial = nullptr, 
 		bool bApplyOutlineToDropShadows = false, 
 		bool bSeparateFillAlpha = false
-	)
-	{
+	) {
 		FFontOutlineSettings Settings;
 		Settings.OutlineColor = OutlineColor;
 		Settings.OutlineMaterial = OutlineMaterial;

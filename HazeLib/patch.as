@@ -1,7 +1,14 @@
+/*
+Fog patches for HazeLib
+
+Most likely wont need to be messed with much
+unless you want to add binds for UMod.
+*/
+
 @open Rice/MainMenu/MainMenu.as
 @import HazeLib
 
-// Mod Loader Entry Bind (Loads Mods)
+// Mod Loader Entry Bind
 @add AMainMenu function
     UFUNCTION(BlueprintOverride)
     void BeginPlay() {
@@ -12,9 +19,4 @@
 // OnMainMenu() bind
 @prepatch auto ShowMainMenu
     HazeLib::GetLoader().OnMainMenu();
-@end
-
-// Tick() Bind
-@prepatch auto Tick
-    HazeLib::GetLoader().Tick(DeltaTime);
 @end

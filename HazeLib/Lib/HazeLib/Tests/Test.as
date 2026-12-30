@@ -1,13 +1,11 @@
 /*
 HazeLib module for running tests.
 
-Tests shoud be packaged into UMods with bDisableLoading set to true.
+Tests should be packaged into Mods with bDisableLoading set to true.
 If you want to run a test, set bDisableLoading to false.
-
 */
 
 import HazeLib;
-import HazeLib.UI;
 
 // IMAGE SPLATTING - 10,000 IMAGES
 class USplatTestIMG : UMod {
@@ -94,5 +92,25 @@ class USplatTestBox : UMod {
 
             HazeLib::Draw(box, pos);
         }
+    }
+}
+
+// LOG SPAM
+class ULogTest : UMod {
+    default ModName = "Box Splat Test (HazeLib)";
+    default ModID = "test.hazelightmodding.logs";
+    default Version = "1.0.0";
+
+    default bDisableLoading = true; //set to false if you want to run the test
+    default bShouldTick = false;
+
+    UFUNCTION(BlueprintOverride)
+    void OnLoad() {
+        HazeLib::Log("Log Test Loaded!");
+    }
+
+    UFUNCTION(BlueprintOverride)
+    void Tick(float DeltaTime) {
+        HazeLib::Log("Log Test Tick!");
     }
 }
