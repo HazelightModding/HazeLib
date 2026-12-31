@@ -171,6 +171,27 @@ namespace HazeLib
             );
         }
     }
+
+    // Drawable class for text
+    UCLASS()
+    class Label : Drawable {
+        FString Text;
+        UFont Font;
+
+        Label(FString Text) {
+            this.Text = Text;
+            this.Font = UFont::GetPoppins();
+        }
+
+        void Draw(FPaintContext& Context, FVector2D Position) const {
+            WidgetBlueprint::DrawTextFormatted(
+                Context,
+                FText::FromString(Text),
+                Position,
+                Font
+            );
+        }
+    }
 }
 
 // Base drawable interface

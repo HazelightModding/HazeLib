@@ -9,8 +9,14 @@ Maintains lifetime and bindings for:
 import Lib.HazeLib.Modules.Extensions;
 import Lib.HazeLib.Modules.Statics;
 
-//compiled signature of the function to fix compiler jank
 import void HazeLib_Log(FString, HazeLib::EModLogLevel, bool) from "Lib.HazeLib.Modules.Logs";
+import void HazeLib_LogFatal(FString, HazeLib::EModLogLevel, bool) from "Lib.HazeLib.Modules.Logs";
+
+// Global scope to be visible without importing the entire library
+// Singleton must be referenced in order to Initialize and Tick
+void HookHazeLib() {
+    HazeLib::GetLoader();
+}
 
 namespace HazeLib 
 {
@@ -25,9 +31,12 @@ namespace HazeLib
         TArray<UMod> Mods = TArray<UMod>();
         TArray<UModSingleton> Singletons = TArray<UModSingleton>();
 
-        private FString currentLevel;
+        private FString CurrentLevel;
 
-        void Init() {
+        private bool bInMainMenu = true;
+
+        UFUNCTION(BlueprintOverride)
+        void Initialize() {
             // Load UModLogger first since everything relies on it.
             //
             // Wildly inefficient way to do this but i cant think of anything better atm
@@ -46,13 +55,19 @@ namespace HazeLib
             LoadMods();
         }
 
-        void Deinit() {
+        UFUNCTION(BlueprintOverride)
+        void Shutdown() {
             for(UMod mod : Mods) {
-                UnloadMod(mod);
+                if(mod.ModID != "com.hazelightmodding.logger") {
+                    UnloadMod(mod);
+                }
             }
+
             for(UModSingleton singleton : Singletons) {
                 UnloadSingleton(singleton);
             }
+
+            UnloadMod("com.hazelightmodding.logger");
         }
 
         // Loads all existing mod classes.
@@ -176,13 +191,18 @@ namespace HazeLib
             return nullptr;
         }
 
+        // Takes the ID of a mod and unloads it.
+        void UnloadMod(FString ModID) {
+            UnloadMod(GetMod(ModID));
+        }
+
         // Takes the instance of a mod and unloads it.
         void UnloadMod(UMod Instance) {
             int idx = Mods.FindIndex(Instance);
             if(idx < 0) return; //mod is not loaded
 
-            Mods.RemoveAt(idx);
             if(Instance.bIsLoaded) Instance.OnUnload();
+            Mods.RemoveAt(idx);
         }
 
         // Takes the instance of a singleton and unloads it.
@@ -194,16 +214,19 @@ namespace HazeLib
             if(Instance.bIsLoaded) Instance.OnUnload();
         }
 
-        // Control functions only should be called by the injected binds
         UFUNCTION(BlueprintOverride)
         void Tick(float DeltaTime) {
             FString level = Progress::GetCurrentLevel();
 
-            if(currentLevel != level) {
-                if(!currentLevel.IsEmpty()) {
-                    OnEnterLevel(level);
+            if(CurrentLevel != level) {
+                if(!CurrentLevel.IsEmpty()) {
+                    if(level == "/Game/Maps/Main/Menu_BP") {
+                        OnMainMenu();
+                    } else {
+                        OnEnterLevel(level);
+                    }
                 }
-                currentLevel = level;
+                CurrentLevel = level;
             }
 
             for(UModSingleton singleton : Singletons) {
@@ -215,21 +238,17 @@ namespace HazeLib
             }
         }
 
-        void Shutdown() {
-            //Make sure mods are properly unloaded
-            
-            for(UMod mod : Mods) {
-                UnloadMod(mod);
-            }
-        }
-
         void OnMainMenu() {
+            HazeLib_Log("Returned To Main Menu!", HazeLib::EModLogLevel::INFO, true);
+
             for(UMod mod : Mods) {
                 mod.OnMainMenu();
             }
         }
 
         void OnEnterLevel(FString LevelName) {
+            HazeLib_Log("Entered Level: \"" + LevelName + "\"!", HazeLib::EModLogLevel::INFO, true);
+
             for(UMod mod : Mods) {
                 mod.OnEnterLevel(LevelName);
             }

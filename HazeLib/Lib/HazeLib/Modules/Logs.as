@@ -55,6 +55,12 @@ namespace HazeLib
             SaveConfig();
         }
 
+        UFUNCTION(BlueprintOverride)
+        void OnUnload() {
+            Log("SESSION EXIT!");
+            SaveConfig();
+        }
+
         void LogToFile(FString Log, FString InFileName = "") {
             FString FileName = InFileName;
             if (FileName == "")
@@ -152,6 +158,11 @@ namespace HazeLib
 		HazeLib::GetLogger().Log(Message, Level, bLogToFile);
 	}
 
+    void LogFatal(FString Message, HazeLib::EModLogLevel Level = HazeLib::EModLogLevel::CRITICAL, bool bLogToFile = true) {
+		Log(Message, Level, bLogToFile);
+        System::Exit();
+	}
+
     FString GetDefaultLogFileName() {
         return "ItTakesTwo_Mod";
     }
@@ -169,4 +180,10 @@ namespace HazeLib
 // This is used in modules that are imported by Logs.as that still need Logging functionality.
 void HazeLib_Log(FString Message, HazeLib::EModLogLevel Level, bool bLogToFile) {
     HazeLib::Log(Message, Level, bLogToFile);
+}
+
+// Wrapper to HazeLib::LogFatal put in global space to be imported by itself
+// This is used in modules that are imported by Logs.as that still need Logging functionality.
+void HazeLib_LogFatal(FString Message, HazeLib::EModLogLevel Level, bool bLogToFile) {
+    HazeLib::LogFatal(Message, Level, bLogToFile);
 }

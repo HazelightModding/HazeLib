@@ -4,19 +4,19 @@ Useful extensions to the UFont related namespaces.
 
 namespace UFont
 {
-	const UFont GetRoboto() property {
+	UFont GetRoboto() {
 		return Cast<UFont>(LoadObject(nullptr, "/Engine/EngineFonts/Roboto.Roboto")); 
 	}
 
-	const UFont GetPoppins() property {
+	UFont GetPoppins() {
 		return Cast<UFont>(LoadObject(nullptr, "/Game/GUI/Fonts/Poppins.Poppins"));
 	}
 
-	const UFont GetDroidSansMono() property {
+	UFont GetDroidSansMono() {
 		return Cast<UFont>(LoadObject(nullptr, "/Engine/EngineFonts/DroidSansMono.DroidSansMono")); 
 	}
 
-	const UFont GetRobotoDistanceField() property {
+	UFont GetRobotoDistanceField() {
 		return Cast<UFont>(LoadObject(nullptr, "/Engine/EngineFonts/RobotoDistanceField.RobotoDistanceField")); 
 	}
 }
