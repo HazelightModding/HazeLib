@@ -21,24 +21,12 @@ namespace HazeLib
     // UI SUBSYSTEM
 
     UCLASS(Config = HazeLib)
-    class UUISingleton : UModSingleton {
-        USlateBrushAsset NoResourceBrushAsset;
-        
-        UFUNCTION(BlueprintOverride)
-        void OnLoad() {
-            auto Brush = WidgetBlueprint::NoResourceBrush();
-            Brush.DrawAs = ESlateBrushDrawType::Box;
-
-            NoResourceBrushAsset = Cast<USlateBrushAsset>(NewObject(this, USlateBrushAsset::StaticClass()));
-            NoResourceBrushAsset.Brush = Brush;
-        }
-    }
-
-    UCLASS(Config = HazeLib)
     class UUISubsytem : UMod {
         default ModName = "UI Subsytem (HazeLib)";
         default ModID = "com.hazelightmodding.hazelibui";
         default Version = "1.0.0";
+
+        default bHidden = true;
 
         URootWidget RootWidget;
 
@@ -160,13 +148,11 @@ namespace HazeLib
         }
 
         void Draw(FPaintContext& Context, FVector2D Position) const {
-            auto statics = Cast<UUISingleton>(HazeLib::GetSingleton(UUISingleton::StaticClass()));
-
             WidgetBlueprint::DrawBox(
                 Context,
                 Position - (Size / FVector2D(2, 2)),
                 Size,
-                statics.NoResourceBrushAsset,
+                USlateBrushAsset::NoResourceBrush,
                 Color
             );
         }
@@ -177,10 +163,14 @@ namespace HazeLib
     class Label : Drawable {
         FString Text;
         UFont Font;
+        int FontSize;
+        FLinearColor Color;
 
-        Label(FString Text) {
+        Label(FString Text, UFont Font = UFont::Poppins, int FontSize = 16, FLinearColor Color = FLinearColor::White) {
             this.Text = Text;
-            this.Font = UFont::GetPoppins();
+            this.Font = Font;
+            this.FontSize = FontSize;
+            this.Color = Color;
         }
 
         void Draw(FPaintContext& Context, FVector2D Position) const {
@@ -188,7 +178,10 @@ namespace HazeLib
                 Context,
                 FText::FromString(Text),
                 Position,
-                Font
+                Font,
+                FontSize,
+                n"",
+                Color
             );
         }
     }

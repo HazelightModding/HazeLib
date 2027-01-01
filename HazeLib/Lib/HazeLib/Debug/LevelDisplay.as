@@ -5,7 +5,7 @@ class ULevelDisplay : UMod {
     default ModID = "com.hazelightmodding.leveldisplay";
     default Version = "1.0.0";
 
-    default bDisableLoading = false; // Set to true if you are debugging level
+    default bEnabled = true; // Set to true if you are debugging level
 
     HazeLib::Label Label;
 

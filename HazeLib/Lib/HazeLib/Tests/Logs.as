@@ -13,7 +13,9 @@ class ULogTest : UMod {
     default ModID = "test.hazelightmodding.logs";
     default Version = "1.0.0";
 
-    default bDisableLoading = true; //set to false if you want to run the test
+    default bEnabled = false; //set to true if you want to run the test
+    default bHidden = true;
+    
     default bShouldTick = false;
 
     UFUNCTION(BlueprintOverride)

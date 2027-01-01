@@ -37,6 +37,8 @@ namespace HazeLib
         default ModID = "com.hazelightmodding.logger";
         default Version = "1.0.0";
 
+        default bHidden = true;
+
         TArray<UModLogEntry> Output;
 
         // Change these to INFO at launch

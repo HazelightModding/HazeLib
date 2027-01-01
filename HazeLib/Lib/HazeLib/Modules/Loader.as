@@ -100,6 +100,7 @@ namespace HazeLib
 
             for(auto Singleton : Singletons) {
                 if(!Singleton.bIsLoaded) Singleton.OnLoad();
+                Singleton.bIsLoaded = true;
             }
         }
 
@@ -122,8 +123,8 @@ namespace HazeLib
 
             if(GetMod(mod.ModID) != nullptr) return; //dont load the mod twice
 
-            // Dont load mod if it has loading disabled
-            if(mod.bDisableLoading) return;
+            // Dont load mod if it is disabled
+            if(!mod.bEnabled) return;
 
             Mods.Add(mod);
         }
@@ -299,10 +300,14 @@ class UMod : UObject {
     FString ModID = "";
     UPROPERTY(BlueprintProtected)
     FString Version = "";
+    
+    UPROPERTY(BlueprintProtected)
+    bool bHidden = false; //hides the mod from the mod list (used for subystems and internal mods)
+    UPROPERTY(BlueprintProtected)
+    bool bEnabled = true; //enables the mod
+
     UPROPERTY(BlueprintProtected)
     bool bShouldTick = true;
-    UPROPERTY(BlueprintProtected)
-    bool bDisableLoading = false; //disables the mod being loaded.
 
     UPROPERTY(BlueprintProtected) //set to true when the mod has been loaded
     bool bIsLoaded = false;

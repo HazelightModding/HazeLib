@@ -104,6 +104,23 @@ namespace FSlateBrush
 		Brush.TintColor = TintColor;
 		return Brush; 
 	}
+
+    FSlateBrush GetNoResourceBrush() property {
+        return WidgetBlueprint::NoResourceBrush();
+    }
+}
+
+namespace USlateBrushAsset
+{
+    USlateBrushAsset GetNoResourceBrush() property {
+        auto Brush = FSlateBrush::NoResourceBrush;
+        Brush.DrawAs = ESlateBrushDrawType::Box;
+
+        auto NoResourceBrush = Cast<USlateBrushAsset>(NewObject(nullptr, USlateBrushAsset::StaticClass()));
+        NoResourceBrush.Brush = Brush;
+
+        return NoResourceBrush;
+    }
 }
 
 namespace FSlateFontInfo

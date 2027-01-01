@@ -13,7 +13,9 @@ class USplatTestIMG : UMod {
     default ModID = "test.hazelightmodding.splat.img";
     default Version = "1.0.0";
 
-    default bDisableLoading = true; //set to false if you want to run the test
+    default bEnabled = false; //set to true if you want to run the test
+    default bHidden = true;
+
     default bShouldTick = false;
 
     private HazeLib::Image CodyGear;
@@ -58,7 +60,9 @@ class USplatTestBox : UMod {
     default ModID = "test.hazelightmodding.splat.box";
     default Version = "1.0.0";
 
-    default bDisableLoading = true; //set to false if you want to run the test
+    default bEnabled = false; //set to true if you want to run the test
+    default bHidden = true;
+    
     default bShouldTick = false;
 
     private FVector2D Resolution;
