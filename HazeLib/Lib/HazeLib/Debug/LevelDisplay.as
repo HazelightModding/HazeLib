@@ -3,7 +3,7 @@ import HazeLib;
 class ULevelDisplay : UMod {
     default ModName = "Level Display (HazeLib)";
     default ModID = "com.hazelightmodding.leveldisplay";
-    default Version = "1.0.0";
+    default Version = "@{HAZELIB_VERSION}";
 
     default bEnabled = true; // Set to true if you are debugging level
 

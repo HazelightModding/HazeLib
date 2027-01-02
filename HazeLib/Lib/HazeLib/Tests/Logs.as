@@ -11,7 +11,7 @@ import HazeLib;
 class ULogTest : UMod {
     default ModName = "Box Splat Test (HazeLib)";
     default ModID = "test.hazelightmodding.logs";
-    default Version = "1.0.0";
+    default Version = "@{HAZELIB_VERSION}";
 
     default bEnabled = false; //set to true if you want to run the test
     default bHidden = true;

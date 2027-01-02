@@ -35,7 +35,7 @@ namespace HazeLib
     {
         default ModName = "Logging Subsystem (HazeLib)";
         default ModID = "com.hazelightmodding.logger";
-        default Version = "1.0.0";
+        default Version = "@{HAZELIB_VERSION}";
 
         default bHidden = true;
 

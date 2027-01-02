@@ -24,7 +24,7 @@ namespace HazeLib
     class UUISubsytem : UMod {
         default ModName = "UI Subsytem (HazeLib)";
         default ModID = "com.hazelightmodding.hazelibui";
-        default Version = "1.0.0";
+        default Version = "@{HAZELIB_VERSION}";
 
         default bHidden = true;
 

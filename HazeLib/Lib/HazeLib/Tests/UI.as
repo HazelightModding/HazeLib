@@ -11,9 +11,9 @@ import HazeLib;
 class USplatTestIMG : UMod {
     default ModName = "Image Splat Test (HazeLib)";
     default ModID = "test.hazelightmodding.splat.img";
-    default Version = "1.0.0";
+    default Version = "@{HAZELIB_VERSION}";
 
-    default bEnabled = false; //set to true if you want to run the test
+    default bEnabled = true; //set to true if you want to run the test
     default bHidden = true;
 
     default bShouldTick = false;
@@ -58,7 +58,7 @@ class USplatTestIMG : UMod {
 class USplatTestBox : UMod {
     default ModName = "Box Splat Test (HazeLib)";
     default ModID = "test.hazelightmodding.splat.box";
-    default Version = "1.0.0";
+    default Version = "@{HAZELIB_VERSION}";
 
     default bEnabled = false; //set to true if you want to run the test
     default bHidden = true;

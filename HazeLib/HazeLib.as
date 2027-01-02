@@ -7,6 +7,10 @@ Please put your library files under `Lib/`
 HazeModLib bends convention since it is meant to be a universal dependency.
 */
 
+// HazeLib macro definitions
+@define HAZELIB true
+@define HAZELIB_VERSION 1.0.0
+
 // Import all Modules.
 // Please keep them in alphabetical order!
 import Lib.HazeLib.Modules.Extensions;
